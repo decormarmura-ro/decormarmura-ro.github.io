@@ -480,8 +480,7 @@ background:url(assets/img/cariera.webp) 0 0/100% 100%,url(assets/img/lac.webp) 8
   }
 
   // ================================================================ cand pornesc
-  // online, multe gazduiri scot „.html” din adresa (/atelier.html → /atelier); numele se pune la loc, ca sa se potriveasca cu legaturile
-  const aici = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
+  const aici = location.pathname.split('/').pop() || 'index.html';
   const tinta = e => {
     const a = e.target.closest?.('a[href]');
     return a && !a.target && /^[\w-]+\.html(#[\w-]+)?$/.test(a.getAttribute('href')) ? a : null;
