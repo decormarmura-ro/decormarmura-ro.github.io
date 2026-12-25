@@ -1,0 +1,121 @@
+/* Comun pentru paginile interioare. Aspectul lor este scris direct in fiecare pagina (asa au venit modelele);
+   aici stau fundalurile si ornamentele comune, logo-ul, mesajul formularelor si asezarea pe telefon.
+   Fonturile si desenele ornamentelor (--vene, --ie, --funie...) sunt in assets/temelie-pagini.css; miscarea, in viata.css. */
+
+/* fara ancora de derulare a browserului: in timpul trecerilor se prindea de pagina noua, iar „inapoi” ajungea in alt loc */
+html { background: #f4f1eb; overflow-anchor: none; }
+body { margin: 0; }
+a { color: #8a6f3c; }
+a:hover { color: #5e4a24; }
+/* marmura: alba, cu vene de aur; .mard este varianta de noapte */
+.mar { background: #f4f1eb var(--vene) 0 0 / 900px 900px; }
+.mard { background: linear-gradient(rgb(28 28 31 / .84), rgb(28 28 31 / .84)), #1c1c1f var(--vene) 0 0 / 900px 900px; }
+/* broderia de ie, cusatura cu stele si pesti, funia cu rozete */
+.ie { background: var(--ie) center top / 36px 84px repeat-y; }
+.ieh { background: var(--ie-lata) left center / 84px 36px repeat-x; }
+.stitch { background: var(--stele) left center / 138px 33px repeat-x; }
+.rope { background: var(--funie) left center / 120px 36px repeat-x; }
+.ropev { background: var(--funie-v) 0 0 / 36px 120px repeat-y; }
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+.acasa, .acasa img { display: block; }
+.netrimis { grid-column: 1 / -1; margin: 12px 0 0; font: 400 15px/1.5 Jost, sans-serif; color: inherit; }
+/* ---------- galeria (scrisa de productie/19_catalog.py) ----------
+   Fiecare poza se arata intreaga, in forma ei. Randuri drepte: latimea unei lucrari tine de forma pozei (--r = latime / inaltime),
+   deci pozele dintr-un rand au aceeasi inaltime si ordinea ramane cea din galerie. O poza nu trece de 460 px inaltime,
+   ca ultimul rand, cu mai putine lucrari, sa nu se umfle. */
+.galerie { --cel-mult: 460px; display: flex; flex-wrap: wrap; gap: 60px 32px; align-items: flex-start; }
+.galerie > * { flex: var(--r) 1 calc(var(--r) * 300px); max-width: calc(var(--r) * var(--cel-mult)); min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.galerie h3 a, .vedeta h3 a { transition: color .3s; }
+.galerie h3 a:hover, .vedeta h3 a:hover { color: #7d6434; }
+[data-cuprins] a { transition: background .4s, color .4s, border-color .4s; }
+[data-cuprins] a:hover { color: #fff; background: #2a2a2e; border-color: #2a2a2e; }
+/* pagina unei lucrari: rama pozei mari ia forma pozei si nu trece de inaltimea ecranului */
+[data-mare] { width: min(100%, calc(var(--r) * min(76svh, 860px))); margin: 0 auto; }
+[data-miniatura] { outline: 1px solid rgb(184 153 92 / .35); outline-offset: 3px; opacity: .72; transition: opacity .3s, outline-color .3s; }
+[data-miniatura]:hover { opacity: 1; }
+[data-miniatura][aria-pressed="true"] { outline: 2px solid #b8995c; opacity: 1; }
+/* filmul atelierului: rama e buton; cat merge filmul, butonul rotund de peste poza dispare */
+[data-film] { cursor: pointer; }
+[data-film].pornit { cursor: default; }
+[data-film] > div:last-child { transition: opacity .4s; }
+[data-film].pornit > div:last-child { opacity: 0; visibility: hidden; }
+[data-film]:hover > div:last-child > span { background: rgb(255 255 255 / .24) !important; }
+/* banda neagra de la capatul unei lucrari: alte lucrari, care se deruleaza spre dreapta */
+/* banda iese din coloana pana la marginea din dreapta a ecranului: lucrarea taiata acolo arata ca sirul continua */
+.sir > div { --pad: 120px; }
+.sir-banda { --h: 340px; --iese: calc(var(--pad) + max(0px, (100vw - 1440px) / 2)); display: flex; gap: 32px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-left: 8px; padding: 8px var(--iese) 26px 8px; margin: -8px calc(-1 * var(--iese)) 0 -8px;
+  scrollbar-width: thin; scrollbar-color: #b8995c rgb(255 255 255 / .1); }
+.sir-banda > article { flex: none; width: calc(var(--r) * var(--h)); min-width: 180px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+.sir-banda > article img { height: var(--h) !important; width: auto !important; max-width: 100%; object-fit: contain; }
+.sir-banda:focus-visible { outline-offset: 6px; }
+.sir h3 a:hover { color: #e2c98f; }
+[data-sir] { transition: background .3s, opacity .3s; }
+[data-sir]:hover { background: rgb(226 201 143 / .16) !important; }
+[data-sir]:disabled { opacity: .3; cursor: default !important; }
+.vedeta.inversa > :first-child { order: 2; }
+:focus-visible { outline: 2px solid #b8995c; outline-offset: 3px; }
+
+/* antetul: in dreapta stau patru legaturi (Atelier, Despre artist, Contact, RO / EN); pe ecranele inguste de birou
+   spatiile se strang putin, ca fiecare sa ramana pe un singur rand */
+@media (min-width: 901px) and (max-width: 1100px) {
+  header > div { padding: 0 36px !important; }
+  header nav { gap: 20px !important; }
+  header nav a { white-space: nowrap; letter-spacing: .14em !important; }
+}
+
+/* modelele sunt desenate pentru 1440; sub 900 px coloanele se aseaza una sub alta */
+@media (max-width: 900px) {
+  header > div { height: auto !important; padding: 10px 20px !important; flex-wrap: wrap; justify-content: center !important; gap: 4px 20px !important; }
+  header .acasa { order: -1; flex: 0 0 100%; }
+  header .acasa img { margin: 0 auto; }
+  header nav { flex: 0 1 auto !important; gap: 4px 20px !important; flex-wrap: wrap; justify-content: center !important; }
+  .ie { display: none; }
+  main { padding-left: 22px !important; padding-right: 22px !important; gap: 56px !important; }
+  [style*="padding:72px 120px"], [style*="padding:24px 120px"] { padding-left: 22px !important; padding-right: 22px !important; }
+  main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .vedeta { gap: 32px !important; }
+  .vedeta.inversa > :first-child { order: 0; }
+  .vedeta h3 { font-size: 40px !important; }
+  .sir > div { padding: 64px 22px 56px !important; --pad: 22px; }
+  .galerie > * { flex-basis: calc(var(--r) * 230px); }
+  h1 { font-size: clamp(38px, 10vw, 64px) !important; }
+  h2 { font-size: clamp(32px, 8vw, 52px) !important; }
+  [style*="padding:104px 120px"], [style*="padding:96px 120px"] { padding-left: 22px !important; padding-right: 22px !important; }
+  main [style*="grid-column:span"] { grid-column: 1 / -1 !important; }
+  [style*="font-size:170px"] { font-size: min(17vw, 120px) !important; }
+  /* drumul artistului: capitolele vin unul sub altul, fara linia din mijloc */
+  main [style*="left:50%;top:0;bottom:0"], main [style*="1fr) 72px"] > [style*="justify-content:center"]:nth-child(2) { display: none !important; }
+  main [style*="1fr) 72px"] * { text-align: left !important; }
+  main [style*="1fr) 72px"] > * { align-items: flex-start !important; }
+  main [style*="1fr) 72px"] [data-picture-slot] { align-items: center !important; }
+  [style*="bottom:52px"], [style*="top:52px"] { font-size: 13px !important; }
+  form input, form select { max-width: 100%; }
+  [style*="width:84px;height:84px"] { flex: none; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  main [style*="repeat(3,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  section [style*="5fr) minmax(0,6fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
+  form[style*="padding:40px"], aside[style*="padding:40px"] { padding: 28px 22px !important; }
+  form [style*="padding:56px"], form [style*="padding:64px"], form [style*="padding:72px"] { padding: 32px 22px !important; }
+  [style*="justify-content:space-between"] { flex-wrap: wrap; }
+  /* comutatorul galerie / disponibile si butoanele lucrarii incap pe latimea telefonului */
+  nav[aria-label="Galerie sau lucrări disponibile"] { display: flex !important; flex-wrap: nowrap !important; width: 100%; }
+  nav[aria-label="Galerie sau lucrări disponibile"] > * { flex: 1 1 0; justify-content: center; padding: 15px 8px !important; font-size: 11px !important; letter-spacing: .13em !important; }
+  main [data-butoane] > a { white-space: normal !important; font-size: 11px !important; letter-spacing: .13em !important; padding: 14px 20px !important; }
+  /* galeria pe telefon: cate doua lucrari pe rand, cu text mai mic */
+  .galerie { gap: 40px 14px; }
+  .galerie { --cel-mult: 300px; }
+  .galerie > * { flex-basis: calc(var(--r) * 150px); gap: 10px; }
+  .galerie h3 { font-size: 19px !important; }
+  .galerie > * > div:nth-child(2) { padding-bottom: 8px !important; gap: 6px !important; }
+  .galerie > * > div:nth-child(2) > span { font-size: 14px !important; }
+  .galerie > * > p { font-size: 12.5px !important; line-height: 1.45 !important; }
+  .sir-banda { --h: 230px; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

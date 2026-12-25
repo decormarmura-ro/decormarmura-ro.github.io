@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOMAD Atelier</title>
+  <meta name="description" content="NOMAD Atelier. Sculptură și piatră, cu vene de aur.">
+  <meta name="theme-color" content="#6f8392">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/cariera.webp" as="image">
+  <link rel="stylesheet" href="assets/temelie-acasa.css">
+<link rel="stylesheet" href="style.css">
+  <script src="tranzitii.js"></script>
+</head>
+<body>
+  <header class="bara">
+    <span class="nume" aria-hidden="true">Nomad</span>
+    <img decoding="sync" class="sigla" src="assets/img/logo-292.webp" srcset="assets/img/logo-146.webp 146w, assets/img/logo-292.webp 292w, assets/img/logo-486.webp 486w" sizes="max(79px, 6.5vw)" width="292" height="192" alt="NOMAD Atelier">
+    <!-- trei liniute, trei motive de pe portile maramuresene: funia, rozeta solara, coltii de lup -->
+    <button class="liniute" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu" hidden>
+      <svg viewBox="0 0 64 40" aria-hidden="true">
+        <defs>
+          <clipPath id="taie-funia"><rect x="2" y="3.6" width="60" height="7" rx="3.5"/></clipPath>
+          <clipPath id="taie-coltii"><rect x="2" y="28" width="60" height="9.6"/></clipPath>
+          <symbol id="rozeta" viewBox="-9 -9 18 18"><circle r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z" transform="rotate(60)"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z" transform="rotate(120)"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z" transform="rotate(180)"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z" transform="rotate(240)"/><path d="M0-.6C2.3-2.2 2.1-5 0-6.7-2.1-5-2.3-2.2 0-.6Z" transform="rotate(300)"/></symbol>
+        </defs>
+        <g class="l-funie"><g clip-path="url(#taie-funia)"><path class="curge" d="M-10 11.6l6-9M-4 11.6l6-9M2 11.6l6-9M8 11.6l6-9M14 11.6l6-9M20 11.6l6-9M26 11.6l6-9M32 11.6l6-9M38 11.6l6-9M44 11.6l6-9M50 11.6l6-9M56 11.6l6-9M62 11.6l6-9M68 11.6l6-9" fill="none" stroke="currentColor" stroke-width="3.5"/></g></g>
+        <g class="l-fus"><path d="M2 20 22.5 18.4v3.2ZM62 20 41.5 18.4v3.2Z"/></g>
+        <use class="l-rozeta" href="#rozeta" x="24" y="12" width="16" height="16"/>
+        <g class="l-colti"><g clip-path="url(#taie-coltii)"><path class="curge" d="M-10 36l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7l3-7 3 7Z"/><path d="M0 35.6h64v2H0z"/></g></g>
+      </svg>
+    </button>
+  </header>
+  <!-- placile de marmura care coboara pe funii din bara (meniu.js) -->
+  <nav class="meniu" id="meniu" aria-label="Meniu principal">
+    <ul>
+      <li><a href="colectie.html"><span class="placa"></span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg><span class="nume-placa">Colecție</span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg></a></li>
+      <li><a href="atelier.html"><span class="placa"></span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg><span class="nume-placa">Atelier</span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg></a></li>
+      <li><a href="comanda.html"><span class="placa"></span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg><span class="nume-placa">La comandă</span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg></a></li>
+      <li><a href="despre.html"><span class="placa"></span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg><span class="nume-placa">Despre artist</span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg></a></li>
+      <li><a href="contact.html"><span class="placa"></span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg><span class="nume-placa">Contact</span><svg class="rozeta" aria-hidden="true"><use href="#rozeta"/></svg></a></li>
+    </ul>
+  </nav>
+  <main>
+  <section class="erou">
+    <div class="scena" aria-hidden="true">
+      <div class="cer"></div>
+      <!-- lacul se vede prin golul transparent din imaginea carierei -->
+      <video class="lac" width="848" height="472" poster="assets/img/lac.webp" muted loop playsinline preload="auto" disablepictureinpicture>
+        <source src="assets/video/lac.mp4" type="video/mp4">
+        <source src="assets/video/lac.webm" type="video/webm">
+      </video>
+      <img decoding="sync" class="cariera" src="assets/img/cariera.webp" width="2560" height="1440" alt="">
+      <!-- numai la scroll: statuia se desprinde de cariera, ca sa aiba adancime -->
+      <img class="plan petic" src="assets/img/petic.webp" width="660" height="1100" alt="">
+      <img class="plan statuie" src="assets/img/statuie.webp" width="660" height="1100" alt="">
+
+      <!-- umbra de nor: aceeasi scena, cu mai putin soare, vazuta printr-un contur care aluneca -->
+      <div class="nor">
+        <div class="nor-scena">
+          <video class="lac" width="848" height="472" poster="assets/img/lac-umbra.webp" muted loop playsinline preload="auto" disablepictureinpicture>
+            <source src="assets/video/lac-umbra.mp4" type="video/mp4">
+            <source src="assets/video/lac-umbra.webm" type="video/webm">
+          </video>
+          <img decoding="sync" class="cariera" src="assets/img/cariera-umbra.webp" width="2560" height="1440" alt="">
+          <img class="plan petic" src="assets/img/petic-umbra.webp" width="660" height="1100" alt="">
+          <img class="plan statuie" src="assets/img/statuie-umbra.webp" width="660" height="1100" alt="">
+        </div>
+      </div>
+    </div>
+
+    <h1 class="titlu" aria-label="NOMAD Atelier">
+      <span class="cuvant" aria-hidden="true">Nomad</span>
+      <span class="cuvant" aria-hidden="true">Atelier</span>
+    </h1>
+
+    <!-- butoanele din "2 · Sticlă mată cu fir auriu.png"; la click porneste spirala din tranzitii.js -->
+    <nav class="butoane" aria-label="Pagini principale">
+      <a class="buton" href="atelier.html"><span class="fir" aria-hidden="true"></span><span class="scris">Atelierul nostru</span></a>
+      <a class="buton" href="colectie.html"><span class="fir" aria-hidden="true"></span><span class="scris">Vezi colecția</span></a>
+    </nav>
+
+    <p class="concept">Concept de Rusu Rareș <img src="assets/img/semnatura.svg" width="84" height="124" alt=""></p>
+
+    <!-- apare dupa cateva secunde si dispare la primul scroll (script.js) -->
+    <a class="indiciu" href="#contact">Scroll
+      <svg viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1v23M1.5 17.5 8 24l6.5-6.5"/></svg>
+    </a>
+  </section>
+  </main>
+
+  <!-- Blocul de marmura: artistul, contactul, scurtaturile si datele legale.
+       Textele marcate cu DE COMPLETAT spun ce trebuie sa contina fiecare rand. -->
+  <footer class="piatra" id="contact">
+    <div class="bloc">
+      <div class="lespede">
+        <picture>
+          <source media="(max-aspect-ratio: 5/4)" srcset="assets/img/marmura-inalta.webp">
+          <img class="marmura" src="assets/img/marmura.webp" width="2880" height="1620" alt="">
+        </picture>
+        <div class="lumina"></div>
+
+        <div class="aur">
+          <div class="desen"><canvas class="spirala" aria-hidden="true"></canvas></div>
+
+          <section class="patrat artist">
+            <div class="cuprins">
+              <div class="portret-text">
+                <h2>Adrian Bunduc</h2>
+                <!-- DE COMPLETAT: rezumatul despre artist -->
+                <p>Un scurt portret, în două-trei fraze: unde s-a format, cu ce piatră lucrează și ce caută în ea.</p>
+                <p><a href="despre.html">Despre artist</a></p>
+              </div>
+              <!-- Fotografia artistului (galeria Pixieset „marmura”, PM/23), in sepia, facuta de 19_catalog.py -->
+              <div class="nisa"><img src="assets/img/artist.webp" alt="Mâna lui Adrian Bunduc, cu dalta și ciocanul, pe un ornament de marmură" width="600" height="932" loading="lazy"></div>
+            </div>
+          </section>
+
+          <section class="patrat date">
+            <div class="cuprins">
+              <h2>Contact</h2>
+              <dl>
+                <div><dt>Telefon</dt><dd><a href="tel:+40757958846">0757 958 846</a></dd></div>
+                <div><dt>E-mail</dt><dd><a href="mailto:abunduc68@yahoo.com">abunduc68@yahoo.com</a></dd></div>
+                <div><dt>Atelier</dt><dd>Tudora, Botoșani</dd></div>
+                <div><dt>Vizite</dt><dd>Oricând, cu programare</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <nav class="patrat scurtaturi" aria-label="Pagini">
+            <ul class="cuprins">
+              <li><a href="colectie.html">Colecția sculpturală</a></li>
+              <li><a href="atelier.html#pietre">Travertin și texturi</a></li>
+              <li><a href="comanda.html">Comenzi speciale</a></li>
+              <li><a href="atelier.html">Atelierul</a></li>
+            </ul>
+          </nav>
+
+          <!-- DE COMPLETAT: adresele profilurilor Instagram si Pinterest -->
+          <nav class="patrat retele" aria-label="Rețele sociale">
+            <ul class="cuprins">
+              <li><a href="#">Instagram</a></li>
+              <li><a href="https://www.facebook.com/marmuragranitpiatra">Facebook</a></li>
+              <li><a href="#">Pinterest</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="colofon">
+          <div>
+            <p>© <span class="an">2026</span> NOMAD Atelier. Toate drepturile rezervate.</p>
+            <!-- DE COMPLETAT: datele firmei, obligatorii pe site-urile din Romania -->
+            <p>Denumirea firmei, CUI, numărul de la Registrul Comerțului</p>
+          </div>
+          <div>
+            <ul>
+              <li><a href="#">Termeni și condiții</a></li>
+              <li><a href="#">Confidențialitate</a></li>
+              <li><a href="#">Cookie-uri</a></li>
+              <li><a href="https://anpc.ro">ANPC</a></li>
+            </ul>
+            <!-- licenta fotografiei cere mentionarea autorului -->
+            <p>Marmură Statuarietto, Carrara. Foto: <a href="https://commons.wikimedia.org/wiki/File:Statuarietto_White_Marble_(Apuan_Marble_Formation,_Tertiary_metamorphism_of_Jurassic_limestones;_Carrara_region,_Italy)_1_(41756469702).jpg">James St. John</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+  <script src="meniu.js" defer></script>
+</body>
+</html>

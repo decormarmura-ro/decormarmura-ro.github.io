@@ -1,0 +1,181 @@
+/* Viata paginilor interioare: cum arata efectele pe care le porneste viata.js. Starile de asteptare (nescris, tacut, inchisa,
+   stransa...) sunt puse numai de script, deci fara el, sau cu miscarea redusa, pagina apare direct intreaga. */
+
+/* pana porneste scriptul, o pagina deschisa direct arata doar antetul; daca scriptul nu vine, apare oricum dupa 2,5 s */
+@media (prefers-reduced-motion: no-preference) {
+  html.direct:not(.vie) body > div > :not(header) { visibility: hidden; animation: oricum 0s 2.5s forwards; }
+}
+@keyframes oricum { to { visibility: visible; } }
+
+/* ---------- antetul: se da la o parte cand cobori, revine cand urci ---------- */
+.vie body > .mar, .vie body > .mard { overflow: clip !important; }
+@media (min-width: 901px) {
+  .vie header { position: sticky !important; top: 0; transition: transform .7s cubic-bezier(.3, 0, .1, 1); }
+  .coborat header:not(:focus-within) { transform: translateY(-102%); }
+}
+header nav { transition: opacity .85s ease .5s; }
+.fara-legaturi header nav { opacity: 0; transition: none; }
+header nav a { background: linear-gradient(#b8995c 0 0) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.3, 0, .1, 1), color .4s; }
+header nav a:hover { background-size: 100% 1px; color: #e2c98f !important; }
+
+/* ---------- titlurile: intai conturul, cu creionul auriu, apoi litera cioplita ---------- */
+.nescris { opacity: 0; }
+.litera { animation: cioplita 1.05s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * var(--pas)) both; }
+@keyframes cioplita {
+  0% { -webkit-text-fill-color: transparent; -webkit-text-stroke: .7px rgb(var(--creion, 184 153 92) / 0); }
+  34% { -webkit-text-fill-color: transparent; -webkit-text-stroke: .7px rgb(var(--creion, 184 153 92) / 1); }
+  58% { -webkit-text-fill-color: rgb(var(--creion, 184 153 92) / .5); -webkit-text-stroke: .5px rgb(var(--creion, 184 153 92) / 1); }
+  100% { -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0 rgb(var(--creion, 184 153 92) / 0); }
+}
+.tacut { opacity: 0; transition: opacity .85s ease; }
+.tacut.spus { opacity: 1; transition-delay: .26s; }
+
+/* ---------- fotografiile ---------- */
+.poza { position: relative; overflow: hidden; }
+.poza.lata { position: absolute; inset: 0; }
+.poza.lata .strat { height: 100%; }
+.strat { position: relative; will-change: transform; }
+.foc { position: absolute; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.foc.arde { opacity: 1; }
+/* soarele care apune prin inelul de piatra */
+.soare {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 214 138 / .62), rgb(255 168 74 / .26) 30%, rgb(255 140 60 / .09) 58%, transparent);
+  animation: soare 7.5s ease-in-out infinite;
+}
+.cadru .soare { animation: none; }
+@keyframes soare { 50% { scale: 1.16; opacity: .62; } }
+
+/* placa de marmura din care iese fotografia */
+.placa-intreaga {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(rgb(255 250 240 / .22), rgb(96 80 58 / .24)), #e4e1da url(assets/img/marmura.webp) var(--loc, 0 0) / var(--mar, 1500px) auto;
+}
+.dalta { position: absolute; z-index: 3; pointer-events: none; }
+.colt { transition: width .9s cubic-bezier(.3, 0, .1, 1), height .9s cubic-bezier(.3, 0, .1, 1), opacity .4s; }
+.inchisa > .colt { width: 0 !important; height: 0 !important; opacity: 0; }
+/* cand te apropii de o fotografie, colturile o prind mai larg */
+@media (hover: hover) {
+  .rama:has(> .poza):hover > .colt { width: 30px !important; height: 30px !important; }
+}
+
+/* ---------- ornamentele ---------- */
+.drac, .roata { overflow: visible; min-width: 0; }
+.stransa, .creste { transform-origin: 100% 50%; }
+.spre-dreapta { transform-origin: 0 50%; }
+.stransa { transform: scaleX(0); }
+.creste { transition: transform 1.2s cubic-bezier(.3, 0, .1, 1); }
+.vie .rope { clip-path: inset(0 100% 0 0); }
+.vie .rope.trasa { clip-path: inset(0 0 0 0); transition: clip-path 1.9s cubic-bezier(.45, 0, .2, 1); }
+.nelegat, .neajuns, .ingropata { opacity: 0; }
+.drum { clip-path: inset(0 0 var(--ramas, 0) 0); }
+@media (max-width: 900px) { .drum, .varf { display: none; } }
+.varf { position: absolute; left: 50%; top: 0; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: #e2c98f; box-shadow: 0 0 14px 5px rgb(217 187 122 / .75); opacity: 0; transition: opacity .5s; z-index: 2; }
+.vie .drum ~ * [style*="padding:6px"] { opacity: .28; transition: opacity .9s; }
+.vie .drum ~ * .aprins { opacity: 1; }
+.nedesenata { clip-path: inset(0 100% 0 0); }
+div[style*="top:50%;height:5px"] { transition: clip-path 1.7s cubic-bezier(.4, 0, .2, 1); }
+.iese { -webkit-mask: linear-gradient(100deg, #000 42%, transparent 58%) 0 0 / 260% 100%; mask: linear-gradient(100deg, #000 42%, transparent 58%) 0 0 / 260% 100%; }
+.cu-vene { animation: cu-vene 120s linear infinite; }
+@keyframes cu-vene { to { background-position: -600px 600px, 0 0; } }
+/* lumina care curge prin vanele de aur ale marmurei */
+.vana { position: absolute; z-index: 0; width: 1200px; height: 900px; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; }
+.vana path { stroke-dasharray: 16 200; stroke-dashoffset: 17; animation: curge 5.8s cubic-bezier(.45, 0, .4, 1) forwards; }
+.vana path:first-child { stroke: rgb(226 190 110 / .28); stroke-width: 6; }
+.vana path:last-child { stroke: #d8b568; stroke-width: 1.3; }
+@keyframes curge { to { stroke-dashoffset: -101; } }
+
+/* ---------- butoanele: lumina care merge pe fir, ca pe prima pagina ---------- */
+.cu-fir { position: relative; }
+.cu-fir .fir {
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
+  opacity: 0;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+.cu-fir .fir::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 40px;
+  offset-path: rect(0 100% 100% 0 round 4px);
+  offset-anchor: 82% 50%;
+  background: radial-gradient(18% 60% at 82% 50%, #fff6dc 20%, transparent), linear-gradient(90deg, transparent, #c79a45 70%, #f3d48c 84%, transparent 98%);
+  animation: ocol 5s linear infinite paused;
+}
+.cu-fir:hover .fir, .cu-fir:focus-visible .fir { opacity: 1; }
+.cu-fir:hover .fir::after, .cu-fir:focus-visible .fir::after { animation-play-state: running; }
+@keyframes ocol {
+  from { offset-distance: var(--pornire, 0%); }
+  to { offset-distance: calc(var(--pornire, 0%) + 100%); }
+}
+/* sageata din butoane porneste inainte */
+a > span[aria-hidden] { transition: translate .5s cubic-bezier(.3, 0, .1, 1); }
+a:hover > span[aria-hidden] { translate: 5px 0; }
+
+/* ---------- cursorul de peste fotografiile care duc la o pagina ---------- */
+.cursor {
+  position: fixed;
+  z-index: 60;
+  left: -46px;
+  top: -46px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(30 31 35 / .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #f7f1e6;
+  opacity: 0;
+  scale: .5;
+  transition: opacity .35s, scale .6s cubic-bezier(.3, 1.3, .5, 1);
+  pointer-events: none;
+}
+.cursor.vazut { opacity: 1; scale: 1; }
+.cursor svg { position: absolute; inset: 4px; width: 84px; height: 84px; color: #d9bb7a !important; opacity: .5; animation: roata 24s linear infinite; }
+.cursor b { position: relative; font: 400 12px/1 Jost, sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 7px 8px 7px 10px; border-radius: 20px; background: rgb(30 31 35 / .7); }
+@keyframes roata { to { transform: rotate(360deg); } }
+
+/* ---------- scrisoarea si pecetea ---------- */
+.impaturita { clip-path: inset(0 0 100% 0); }
+.desface { animation: desface 1.45s cubic-bezier(.5, 0, .2, 1) both; transform-origin: 50% 0; }
+@keyframes desface {
+  0% { clip-path: inset(-10px -10px 100% -10px); transform: perspective(1600px) rotateX(-34deg); }
+  34% { clip-path: inset(-10px -10px 66% -10px); transform: perspective(1600px) rotateX(-6deg); }
+  44% { clip-path: inset(-10px -10px 64% -10px); transform: perspective(1600px) rotateX(-9deg); }
+  72% { clip-path: inset(-10px -10px 31% -10px); transform: perspective(1600px) rotateX(-2deg); }
+  80% { clip-path: inset(-10px -10px 30% -10px); transform: perspective(1600px) rotateX(-3deg); }
+  100% { clip-path: inset(-10px); transform: perspective(1600px) rotateX(0); }
+}
+.pecete { transition: transform .5s cubic-bezier(.3, 0, .1, 1), box-shadow .5s; }
+button:hover > .pecete { transform: rotate(-14deg) scale(1.05); }
+.apasata { animation: apasata 1.1s cubic-bezier(.3, 0, .2, 1); }
+@keyframes apasata {
+  0% { transform: translateY(-46px) rotate(-30deg) scale(1.3); box-shadow: 0 46px 34px rgb(110 33 29 / .2); }
+  38% { transform: translateY(0) rotate(0) scale(.9); box-shadow: 0 1px 2px rgb(110 33 29 / .7); }
+  58% { transform: rotate(0) scale(.9); box-shadow: 0 0 0 7px rgb(140 47 43 / .35), 0 1px 2px rgb(110 33 29 / .7); }
+  100% { transform: none; }
+}
+details summary span { transition: rotate .5s cubic-bezier(.3, 0, .1, 1); }
+details[open]:not(.se-inchide) summary > span:last-child { rotate: 45deg; }
+
+/* ---------- colectia: filtrele ---------- */
+article, section { transition: opacity .7s; }
+.duce { cursor: pointer; }
