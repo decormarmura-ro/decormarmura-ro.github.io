@@ -26,6 +26,16 @@ details summary::-webkit-details-marker { display: none; }
    ca ultimul rand, cu mai putine lucrari, sa nu se umfle. */
 .galerie { --cel-mult: 460px; display: flex; flex-wrap: wrap; gap: 60px 32px; align-items: flex-start; }
 .galerie > * { flex: var(--r) 1 calc(var(--r) * 300px); max-width: calc(var(--r) * var(--cel-mult)); min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+/* intre 901 si 1260 px (tableta culcata, laptop mic) randurile se fac ca pe tableta: cu baza de 300 px, multe ramaneau
+   cu o singura lucrare (27 decembrie) */
+@media (max-width: 1260px) { .galerie > * { flex-basis: calc(var(--r) * 230px); } }
+/* deschiderea unei sectiuni (Din atelier, 28 decembrie: „prima parte aerisită și elegantă”): primele randuri, mai mari, intr-o
+   coloana centrata, cu aer de o parte si de alta. Coloana are latimea primului rand cand pozele lui au inaltimea --h (--s, suma
+   formelor din el, si --k, golurile dintre ele, le scrie productia in pagina). Fiecare rand umple coloana: pozele dintr-un rand
+   au aceeasi inaltime, iar randurile, aceleasi margini. 600 si 72 sunt si in catalog_pagini.py (H_DESCHIDERE), pentru sizes. */
+.deschidere { --h: min(600px, 76svh); --g: 72px; width: min(100%, calc(var(--s) * var(--h) + var(--k) * var(--g))); margin: 0 auto 32px; display: flex; flex-direction: column; gap: 80px; }
+.galerie.rand-mare { flex-wrap: nowrap; gap: var(--g); }
+.galerie.rand-mare > * { flex: var(--r) 1 0px; max-width: none; }
 .galerie h3 a, .vedeta h3 a { transition: color .3s; }
 .galerie h3 a:hover, .vedeta h3 a:hover { color: #7d6434; }
 [data-cuprins] a { transition: background .4s, color .4s, border-color .4s; }
@@ -41,6 +51,11 @@ details summary::-webkit-details-marker { display: none; }
 [data-film] > div:last-child { transition: opacity .4s; }
 [data-film].pornit > div:last-child { opacity: 0; visibility: hidden; }
 [data-film]:hover > div:last-child > span { background: rgb(255 255 255 / .24) !important; }
+/* filmul unei lucrari (28 decembrie): pe laptop in stanga, langa „Cum a prins viata”, iar pe telefon deasupra ei; fara poze
+   din atelier, singur, la mijloc. Rama ia forma filmului (--r) si nu trece de inaltimea ecranului */
+.film { width: min(100%, calc(var(--r) * min(640px, 76svh))); margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.cu-film { display: grid; grid-template-columns: min(calc(var(--r) * min(640px, 76svh)), 40%) minmax(0, 1fr); gap: 64px; align-items: start; }
+.film-singur { display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
 /* banda neagra de la capatul unei lucrari: alte lucrari, care se deruleaza spre dreapta */
 /* banda iese din coloana pana la marginea din dreapta a ecranului: lucrarea taiata acolo arata ca sirul continua */
 .sir > div { --pad: 120px; }
@@ -93,6 +108,9 @@ details summary::-webkit-details-marker { display: none; }
   [style*="bottom:52px"], [style*="top:52px"] { font-size: 13px !important; }
   form input, form select { max-width: 100%; }
   [style*="width:84px;height:84px"] { flex: none; }
+  /* filmul lucrarii vine intai, apoi „Cum a prins viata” */
+  .cu-film { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .film { width: min(100%, calc(var(--r) * 72svh)); margin: 0 auto; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
   main [style*="repeat(3,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -110,6 +128,7 @@ details summary::-webkit-details-marker { display: none; }
   .galerie { gap: 40px 14px; }
   .galerie { --cel-mult: 300px; }
   .galerie > * { flex-basis: calc(var(--r) * 150px); gap: 10px; }
+  .deschidere { --g: 14px; gap: 40px; margin-bottom: 0; }
   .galerie h3 { font-size: 19px !important; }
   .galerie > * > div:nth-child(2) { padding-bottom: 8px !important; gap: 6px !important; }
   .galerie > * > div:nth-child(2) > span { font-size: 14px !important; }

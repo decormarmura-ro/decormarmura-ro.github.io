@@ -33,7 +33,8 @@ if (mare) for (const b of mini) b.addEventListener('click', () => {
   mare.dispatchEvent(new CustomEvent('alta-poza', { bubbles: true }));      // viata.js: focul se reaprinde la poza lui
 });
 
-// filmul atelierului (20_film.py): porneste la clic sau la Enter, in aceeasi rama, peste poza; la sfarsit revine poza.
+// filmul atelierului (20_film.py) si filmele lucrarilor (23_filme.py, data-film="nume"): porneste la clic sau la Enter,
+// in aceeasi rama, peste poza; la sfarsit revine poza.
 // Nu se incarca nimic pana atunci.
 for (const s of document.querySelectorAll('[data-film]')) {
   const rama = s.firstElementChild;
@@ -41,11 +42,11 @@ for (const s of document.querySelectorAll('[data-film]')) {
     if (s.classList.contains('pornit')) return;
     const v = document.createElement('video');
     Object.assign(v, { controls: true, autoplay: true, muted: true, playsInline: true, preload: 'auto' });
-    v.setAttribute('aria-label', 'Filmul atelierului');
+    v.setAttribute('aria-label', s.dataset.eticheta || 'Filmul atelierului');
     v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#16161a;z-index:3';
     for (const t of ['webm', 'mp4']) {
       const x = document.createElement('source');
-      x.src = `assets/video/atelier-film.${t}`; x.type = `video/${t}`;
+      x.src = `assets/video/${s.dataset.film || 'atelier-film'}.${t}`; x.type = `video/${t}`;
       v.append(x);
     }
     v.addEventListener('ended', () => { v.remove(); s.classList.remove('pornit'); });
